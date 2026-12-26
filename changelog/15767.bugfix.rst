@@ -1,0 +1,1 @@
+:func:`pytest.approx` no longer rounds Python floats to the lower precision of a NumPy floating-point scalar before comparing them on NumPy 2.

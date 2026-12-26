@@ -1195,6 +1195,16 @@ class TestApprox:
         assert approx(expected, rel=5e-7, abs=0) == actual
         assert approx(expected, rel=5e-8, abs=0) != actual
 
+    def test_numpy_float16_scalar_precision(self) -> None:
+        np = pytest.importorskip("numpy")
+
+        # NumPy 2 rounds 1.0004 to 1.0 in a direct comparison with float16.
+        actual = np.array([1.0], dtype=np.float16)
+        assert actual != approx(1.0004)
+        assert 1.0004 != approx(actual[0])
+        with pytest.raises(AssertionError, match=r"Obtained: 1\.0"):
+            assert actual[0] == approx(np.array([1.0004]))
+
     def test_numpy_scalar_with_array(self):
         np = pytest.importorskip("numpy")
 
